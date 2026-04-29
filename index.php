@@ -1,14 +1,16 @@
 <?php
-require_once "config/database.php";
-require_once "models/Usuario.php";
+require_once __DIR__ . "/config/database.php";
+require_once __DIR__ . "/models/Usuario.php";
 
 $usuario = new Usuario($conn);
 $dados = $usuario->read();
 ?>
-
+<link rel="stylesheet" href="style.css">
 <h1>Lista de Usuários</h1>
 
-<a href="views/create.php">Novo Usuário</a>
+<div class="container">
+<a href="views/create.php" class="btn-novo">Novo Usuário</a>
+
 
 <table border="1">
 <tr>
@@ -31,3 +33,4 @@ $dados = $usuario->read();
 <?php endwhile; ?>
 
 </table>
+</div>
